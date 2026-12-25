@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "wddevices:block/orange_tv"
+    },
+    "facing=east": {
+      "model": "wddevices:block/orange_tv",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "wddevices:block/orange_tv",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "wddevices:block/orange_tv",
+      "y": 270
+    }
+  }
+}

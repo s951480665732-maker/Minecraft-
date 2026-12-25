@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "wddevices:block/purple_pc"
+    },
+    "facing=east": {
+      "model": "wddevices:block/purple_pc",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "wddevices:block/purple_pc",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "wddevices:block/purple_pc",
+      "y": 270
+    }
+  }
+}

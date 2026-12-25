@@ -70,6 +70,7 @@ import net.montoyo.wd.data.GuiData;
 import net.montoyo.wd.client.devices.DeviceScreen;
 import net.montoyo.wd.client.devices.DeviceSessions;
 import net.montoyo.wd.devices.Device;
+import net.montoyo.wd.devices.DeviceColor;
 import net.minecraft.network.chat.Component;
 import net.montoyo.wd.entity.ScreenBlockEntity;
 import net.montoyo.wd.entity.ScreenData;
@@ -390,9 +391,9 @@ public class ClientProxy extends SharedProxy implements ResourceManagerReloadLis
 	}
 	
 	@Override
-	public void openDevice(Device device, String key) {
+	public void openDevice(Device device, DeviceColor color, String key) {
 		if (MCEF.isInitialized())
-			mc.setScreen(new DeviceScreen(device, key));
+			mc.setScreen(new DeviceScreen(device, color, key));
 		else if (mc.player != null)
 			mc.player.displayClientMessage(Component.translatable("webdisplays.device.loading"), true);
 	}

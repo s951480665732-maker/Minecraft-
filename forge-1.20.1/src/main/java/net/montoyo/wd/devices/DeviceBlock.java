@@ -20,12 +20,14 @@ import net.montoyo.wd.WebDisplays;
 /** Placeable device (laptop, PC, TV). Each placed block keeps its own page. */
 public class DeviceBlock extends HorizontalDirectionalBlock {
     private final Device device;
+    private final DeviceColor color;
     private final VoxelShape northSouth;
     private final VoxelShape eastWest;
 
-    public DeviceBlock(Device device, Properties properties) {
+    public DeviceBlock(Device device, DeviceColor color, Properties properties) {
         super(properties);
         this.device = device;
+        this.color = color;
         switch (device) {
             case LAPTOP -> {
                 northSouth = Block.box(1, 0, 2, 15, 11, 14);
@@ -41,6 +43,10 @@ public class DeviceBlock extends HorizontalDirectionalBlock {
             }
         }
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+    }
+
+    public Device device() {
+        return device;
     }
 
     @Override
@@ -62,7 +68,7 @@ public class DeviceBlock extends HorizontalDirectionalBlock {
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) {
             String key = device.name() + "@" + level.dimension().location() + "/" + pos.asLong();
-            WebDisplays.PROXY.openDevice(device, key);
+            WebDisplays.PROXY.openDevice(device, color, key);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

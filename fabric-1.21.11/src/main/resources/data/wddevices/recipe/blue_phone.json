@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "CCC",
+    " I "
+  ],
+  "key": {
+    "C": "minecraft:blue_dye",
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "wddevices:blue_phone",
+    "count": 1
+  }
+}

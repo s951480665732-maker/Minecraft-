@@ -37,11 +37,7 @@ public class WDTabs {
 				output.accept(ItemRegistry.CONFIGURATOR.get());
 				output.accept(ItemRegistry.MINEPAD.get());
 				output.accept(ItemRegistry.LASER_POINTER.get());
-				output.accept(ItemRegistry.PHONE.get());
-				output.accept(ItemRegistry.TABLET.get());
-				output.accept(ItemRegistry.LAPTOP.get());
-				output.accept(ItemRegistry.PC.get());
-				output.accept(ItemRegistry.TV.get());
+				ItemRegistry.DEVICES.forEach(item -> output.accept(item.get()));
 				
 				// upgrades
 				for (int i = 0; i < ItemRegistry.countUpgrades(); i++) output.accept(ItemRegistry.getUpgradeItem(i).get());

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "GGG",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:magenta_dye"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    }
+  },
+  "result": {
+    "item": "webdisplays:magenta_tv",
+    "count": 1
+  }
+}

@@ -20,14 +20,16 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Placeable device (laptop, PC, TV). Each placed block keeps its own page. */
 public class DeviceBlock extends HorizontalDirectionalBlock {
     private final Device device;
+    private final DeviceColor color;
     private final VoxelShape northSouth;
     private final VoxelShape eastWest;
     private final MapCodec<DeviceBlock> codec;
 
-    public DeviceBlock(Device device, Properties properties) {
+    public DeviceBlock(Device device, DeviceColor color, Properties properties) {
         super(properties);
         this.device = device;
-        this.codec = simpleCodec(p -> new DeviceBlock(device, p));
+        this.color = color;
+        this.codec = simpleCodec(p -> new DeviceBlock(device, color, p));
         switch (device) {
             case LAPTOP -> {
                 northSouth = Block.box(1, 0, 2, 15, 11, 14);
@@ -50,6 +52,10 @@ public class DeviceBlock extends HorizontalDirectionalBlock {
         return codec;
     }
 
+    public Device device() {
+        return device;
+    }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
@@ -68,7 +74,7 @@ public class DeviceBlock extends HorizontalDirectionalBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide())
-            DevicesMod.opener.accept(device, device.name() + "@" + level.dimension() + "/" + pos.asLong());
+            DevicesMod.opener.open(device, color, device.name() + "@" + level.dimension() + "/" + pos.asLong());
         return InteractionResult.SUCCESS;
     }
 }

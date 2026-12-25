@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GGG",
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:cyan_dye",
+    "G": "minecraft:glass_pane"
+  },
+  "result": {
+    "id": "wddevices:cyan_tv",
+    "count": 1
+  }
+}

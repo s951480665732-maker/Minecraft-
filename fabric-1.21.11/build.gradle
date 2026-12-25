@@ -1,9 +1,16 @@
 plugins {
-    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+    id 'fabric-loom' version "${loom_version}"
 }
 
 base {
     archivesName = 'webdisplays-devices-fabric-1.21.11'
+}
+
+sourceSets {
+    main {
+        // MCEF Modern (LGPL-2.1, by DimasKama), compiled into this mod
+        java.srcDir 'src/mcef/java'
+    }
 }
 
 dependencies {
@@ -11,7 +18,10 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    // The browser engine (MCEF) is only needed in the game, not to compile: see Engine.java
+
+    // Java Chromium Embedded Framework, packed inside the jar
+    include(modImplementation("me.friwi:jcef-api:${project.jcef_api_version}"))
+    include(modImplementation("me.friwi:jcefmaven:${project.jcef_version}"))
 }
 
 processResources {
@@ -24,6 +34,10 @@ processResources {
 tasks.withType(JavaCompile).configureEach {
     options.release = 21
     options.encoding = 'UTF-8'
+}
+
+jar {
+    from 'LICENSE', 'LICENSE_mcef-modern'
 }
 
 java {

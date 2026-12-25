@@ -15,6 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.montoyo.wd.WebDisplays;
 import net.montoyo.wd.devices.Device;
+import net.montoyo.wd.devices.DeviceColor;
 import net.montoyo.wd.devices.Urls;
 import org.joml.Matrix4f;
 import org.lwjgl.glfw.GLFW;
@@ -23,15 +24,21 @@ public class DeviceScreen extends Screen {
     private static final int BEZEL = 8;
 
     private final Device device;
+    private final DeviceColor color;
     private final String key;
     private MCEFBrowser browser;
     private EditBox address;
     private int viewX, viewY, viewW, viewH;
 
-    public DeviceScreen(Device device, String key) {
+    public DeviceScreen(Device device, DeviceColor color, String key) {
         super(Component.translatable("webdisplays.device." + device.name().toLowerCase(java.util.Locale.ROOT)));
         this.device = device;
+        this.color = color;
         this.key = key;
+    }
+
+    String key() {
+        return key;
     }
 
     @Override
@@ -57,7 +64,7 @@ public class DeviceScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("R"), b -> browser.reload()).bounds(48, 4, 20, 20).build());
         addRenderableWidget(Button.builder(Component.literal("H"), b -> navigate(Urls.HOME)).bounds(70, 4, 20, 20).build());
         addRenderableWidget(Button.builder(Component.literal("X"), b -> {
-            DeviceSessions.close(key);
+            DeviceSessions.powerOff(key);
             browser = null;
             onClose();
         }).bounds(width - 24, 4, 20, 20).build());
@@ -102,7 +109,9 @@ public class DeviceScreen extends Screen {
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
-    private static int rainbow(float position) {
+    private int paint(float position) {
+        if (color.rgb >= 0)
+            return 0xFF000000 | color.rgb;
         float time = (System.currentTimeMillis() % 4000L) / 4000.0f;
         float hue = (position + time) % 1.0f;
         return 0xFF000000 | Mth.hsvToRgb(hue, 0.85f, 1.0f);
@@ -113,18 +122,20 @@ public class DeviceScreen extends Screen {
         int top = viewY - BEZEL, bottom = viewY + viewH + BEZEL;
         float span = (right - left) + (bottom - top);
 
+        // Thin outline so that a black case stays visible
+        g.fill(left - 1, top - 1, right + 1, bottom + 1, 0xFF8A8A8A);
         for (int x = left; x < right; x += 4)
-            g.fill(x, top, Math.min(x + 4, right), bottom, rainbow((x - left) / span));
+            g.fill(x, top, Math.min(x + 4, right), bottom, paint((x - left) / span));
         g.fill(viewX - 2, viewY - 2, viewX + viewW + 2, viewY + viewH + 2, 0xFF101014);
 
         int mid = width / 2;
         switch (device) {
             case PHONE -> g.fill(mid - 12, top + 2, mid + 12, top + 5, 0xFF101014);
             case TABLET -> g.fill(mid - 2, top + 2, mid + 2, top + 5, 0xFF101014);
-            case LAPTOP -> g.fill(left - 8, bottom, right + 8, bottom + 7, rainbow(0.5f));
+            case LAPTOP -> g.fill(left - 8, bottom, right + 8, bottom + 7, paint(0.5f));
             case PC, TV -> {
-                g.fill(mid - 6, bottom, mid + 6, bottom + 8, rainbow(0.25f));
-                g.fill(mid - 30, bottom + 8, mid + 30, bottom + 11, rainbow(0.75f));
+                g.fill(mid - 6, bottom, mid + 6, bottom + 8, paint(0.25f));
+                g.fill(mid - 30, bottom + 8, mid + 30, bottom + 11, paint(0.75f));
             }
         }
     }

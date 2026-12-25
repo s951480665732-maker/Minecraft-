@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GGG",
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:black_dye",
+    "G": "minecraft:glass_pane"
+  },
+  "result": {
+    "id": "wddevices:black_tv",
+    "count": 1
+  }
+}

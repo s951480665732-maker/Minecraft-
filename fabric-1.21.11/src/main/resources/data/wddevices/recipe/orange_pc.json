@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "CCC",
+    "IDI"
+  ],
+  "key": {
+    "C": "minecraft:orange_dye",
+    "D": "minecraft:redstone",
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "wddevices:orange_pc",
+    "count": 1
+  }
+}

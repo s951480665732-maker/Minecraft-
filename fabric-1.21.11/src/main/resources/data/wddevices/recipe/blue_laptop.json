@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "CCC",
+    "III"
+  ],
+  "key": {
+    "C": "minecraft:blue_dye",
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "wddevices:blue_laptop",
+    "count": 1
+  }
+}

@@ -17,25 +17,30 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
-import java.util.function.BiConsumer;
 
 public class DevicesMod implements ModInitializer {
     public static final String ID = "wddevices";
 
     /** Set by the client entrypoint; does nothing on a dedicated server. */
-    public static BiConsumer<Device, String> opener = (device, key) -> {
+    public static Opener opener = (device, color, key) -> {
     };
+
+    public interface Opener {
+        void open(Device device, DeviceColor color, String key);
+    }
 
     private final List<Item> items = new ArrayList<>();
 
     @Override
     public void onInitialize() {
-        registerHandheld(Device.PHONE);
-        registerHandheld(Device.TABLET);
-        registerBlock(Device.LAPTOP);
-        registerBlock(Device.PC);
-        registerBlock(Device.TV);
+        for (DeviceColor color : DeviceColor.values()) {
+            for (Device device : Device.values()) {
+                if (device.placeable)
+                    registerBlock(device, color);
+                else
+                    registerHandheld(device, color);
+            }
+        }
 
         CreativeModeTab tab = FabricItemGroup.builder()
                 .title(Component.translatable("itemGroup." + ID))
@@ -49,22 +54,18 @@ public class DevicesMod implements ModInitializer {
         return Identifier.fromNamespaceAndPath(ID, path);
     }
 
-    private static String name(Device device) {
-        return "rainbow_" + device.name().toLowerCase(Locale.ROOT);
-    }
-
-    private void registerHandheld(Device device) {
-        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id(name(device)));
-        Item item = new DeviceItem(device, new Item.Properties().setId(key).stacksTo(1));
+    private void registerHandheld(Device device, DeviceColor color) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id(color.id(device)));
+        Item item = new DeviceItem(device, color, new Item.Properties().setId(key).stacksTo(1));
         items.add(Registry.register(BuiltInRegistries.ITEM, key, item));
     }
 
-    private void registerBlock(Device device) {
-        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id(name(device)));
+    private void registerBlock(Device device, DeviceColor color) {
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id(color.id(device)));
         Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey,
-                new DeviceBlock(device, BlockBehaviour.Properties.of().setId(blockKey).strength(1.5f).noOcclusion()));
+                new DeviceBlock(device, color, BlockBehaviour.Properties.of().setId(blockKey).strength(1.5f).noOcclusion()));
 
-        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id(name(device)));
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id(color.id(device)));
         Item item = new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix());
         items.add(Registry.register(BuiltInRegistries.ITEM, itemKey, item));
     }

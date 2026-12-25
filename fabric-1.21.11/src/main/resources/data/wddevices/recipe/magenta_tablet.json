@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "CCC",
+    " I "
+  ],
+  "key": {
+    "C": "minecraft:magenta_dye",
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "wddevices:magenta_tablet",
+    "count": 1
+  }
+}

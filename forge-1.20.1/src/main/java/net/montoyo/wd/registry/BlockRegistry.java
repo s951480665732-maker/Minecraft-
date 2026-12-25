@@ -13,7 +13,10 @@ import net.montoyo.wd.block.PeripheralBlock;
 import net.montoyo.wd.block.ScreenBlock;
 import net.montoyo.wd.core.DefaultPeripheral;
 import net.montoyo.wd.devices.Device;
+import net.montoyo.wd.devices.DeviceColor;
 import net.montoyo.wd.devices.DeviceBlock;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class BlockRegistry {
     public static void init(IEventBus bus) {
@@ -31,10 +34,16 @@ public class BlockRegistry {
     public static final RegistryObject<PeripheralBlock> REMOTE_CONTROLLER_BLOCK = BlockRegistry.BLOCKS.register("rctrl", () -> new PeripheralBlock(DefaultPeripheral.REMOTE_CONTROLLER));
     public static final RegistryObject<PeripheralBlock> SERVER_BLOCK = BlockRegistry.BLOCKS.register("server", () -> new PeripheralBlock(DefaultPeripheral.SERVER));
 
-    public static final RegistryObject<DeviceBlock> LAPTOP_BLOCK = BLOCKS.register("rainbow_laptop", () -> new DeviceBlock(Device.LAPTOP,
-            BlockBehaviour.Properties.of().strength(1.5f).noOcclusion()));
-    public static final RegistryObject<DeviceBlock> PC_BLOCK = BLOCKS.register("rainbow_pc", () -> new DeviceBlock(Device.PC,
-            BlockBehaviour.Properties.of().strength(1.5f).noOcclusion()));
-    public static final RegistryObject<DeviceBlock> TV_BLOCK = BLOCKS.register("rainbow_tv", () -> new DeviceBlock(Device.TV,
-            BlockBehaviour.Properties.of().strength(1.5f).noOcclusion()));
+    /** Placeable devices in every color, by registry name. */
+    public static final Map<String, RegistryObject<DeviceBlock>> DEVICE_BLOCKS = new LinkedHashMap<>();
+
+    static {
+        for (DeviceColor color : DeviceColor.values()) {
+            for (Device device : Device.values()) {
+                if (device.placeable)
+                    DEVICE_BLOCKS.put(color.id(device), BLOCKS.register(color.id(device), () -> new DeviceBlock(device, color,
+                            BlockBehaviour.Properties.of().strength(1.5f).noOcclusion())));
+            }
+        }
+    }
 }

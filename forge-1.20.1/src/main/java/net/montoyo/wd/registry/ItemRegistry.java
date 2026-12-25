@@ -10,7 +10,10 @@ import net.montoyo.wd.block.item.KeyboardItem;
 import net.montoyo.wd.core.CraftComponent;
 import net.montoyo.wd.core.DefaultUpgrade;
 import net.montoyo.wd.devices.Device;
+import net.montoyo.wd.devices.DeviceColor;
 import net.montoyo.wd.devices.DeviceItem;
+import java.util.ArrayList;
+import java.util.List;
 import net.montoyo.wd.item.*;
 
 import java.util.Locale;
@@ -53,11 +56,19 @@ public class ItemRegistry {
     public static final RegistryObject<Item> REMOTE_CONTROLLER = ITEMS.register("rctrl", () -> new BlockItem(BlockRegistry.REMOTE_CONTROLLER_BLOCK.get(), new Item.Properties()/*.tab(WebDisplays.CREATIVE_TAB)*/));
     public static final RegistryObject<Item> SERVER = ITEMS.register("server", () -> new BlockItem(BlockRegistry.SERVER_BLOCK.get(), new Item.Properties()/*.tab(WebDisplays.CREATIVE_TAB)*/));
 
-    public static final RegistryObject<Item> PHONE = ITEMS.register("rainbow_phone", () -> new DeviceItem(Device.PHONE, new Item.Properties()));
-    public static final RegistryObject<Item> TABLET = ITEMS.register("rainbow_tablet", () -> new DeviceItem(Device.TABLET, new Item.Properties()));
-    public static final RegistryObject<Item> LAPTOP = ITEMS.register("rainbow_laptop", () -> new BlockItem(BlockRegistry.LAPTOP_BLOCK.get(), new Item.Properties()));
-    public static final RegistryObject<Item> PC = ITEMS.register("rainbow_pc", () -> new BlockItem(BlockRegistry.PC_BLOCK.get(), new Item.Properties()));
-    public static final RegistryObject<Item> TV = ITEMS.register("rainbow_tv", () -> new BlockItem(BlockRegistry.TV_BLOCK.get(), new Item.Properties()));
+    /** Every device in every color, in creative tab order. */
+    public static final List<RegistryObject<Item>> DEVICES = new ArrayList<>();
+
+    static {
+        for (DeviceColor color : DeviceColor.values()) {
+            for (Device device : Device.values()) {
+                String id = color.id(device);
+                DEVICES.add(ITEMS.register(id, () -> device.placeable
+                        ? new BlockItem(BlockRegistry.DEVICE_BLOCKS.get(id).get(), new Item.Properties())
+                        : new DeviceItem(device, color, new Item.Properties())));
+            }
+        }
+    }
 
     public static RegistryObject<Item> getComputerCraftItem(int index) {
         return COMP_CRAFT_ITEMS[index];

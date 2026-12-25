@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "webdisplays:block/light_blue_tv"
+    },
+    "facing=east": {
+      "model": "webdisplays:block/light_blue_tv",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "webdisplays:block/light_blue_tv",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "webdisplays:block/light_blue_tv",
+      "y": 270
+    }
+  }
+}

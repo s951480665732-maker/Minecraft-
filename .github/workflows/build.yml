@@ -12,7 +12,7 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 9.8.2
+          gradle-version: 9.2.1
       - run: gradle build
         working-directory: fabric-1.21.11
       - uses: actions/upload-artifact@v4

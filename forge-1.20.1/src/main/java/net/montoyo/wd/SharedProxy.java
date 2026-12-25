@@ -21,6 +21,7 @@ import net.montoyo.wd.core.HasAdvancement;
 import net.montoyo.wd.core.JSServerRequest;
 import net.montoyo.wd.data.GuiData;
 import net.montoyo.wd.devices.Device;
+import net.montoyo.wd.devices.DeviceColor;
 import net.montoyo.wd.entity.ScreenBlockEntity;
 import net.montoyo.wd.entity.ScreenData;
 import net.montoyo.wd.utilities.*;
@@ -89,7 +90,7 @@ public class SharedProxy {
         Log.error("Called SharedProxy.displaySetPadURLGui() on server side...");
     }
 
-    public void openDevice(Device device, String key) {
+    public void openDevice(Device device, DeviceColor color, String key) {
         Log.error("Called SharedProxy.openDevice() on server side...");
     }
 
