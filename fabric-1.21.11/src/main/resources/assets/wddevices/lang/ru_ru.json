@@ -1,0 +1,17 @@
+{
+  "item.wddevices.rainbow_phone": "Радужный телефон",
+  "wddevices.device.phone": "Радужный телефон",
+  "item.wddevices.rainbow_tablet": "Радужный планшет",
+  "wddevices.device.tablet": "Радужный планшет",
+  "block.wddevices.rainbow_laptop": "Радужный ноутбук",
+  "wddevices.device.laptop": "Радужный ноутбук",
+  "block.wddevices.rainbow_pc": "Радужный ПК",
+  "wddevices.device.pc": "Радужный ПК",
+  "block.wddevices.rainbow_tv": "Радужный телевизор",
+  "wddevices.device.tv": "Радужный телевизор",
+  "wddevices.device.address": "Адрес или поиск",
+  "wddevices.device.loading": "Браузер ещё загружается, попробуйте чуть позже",
+  "itemGroup.wddevices": "Радужные устройства",
+  "wddevices.device.missing": "Мод MCEF не установлен",
+  "wddevices.device.notexture": "Страницу не показать: эта версия MCEF не поддерживается (см. latest.log)"
+}

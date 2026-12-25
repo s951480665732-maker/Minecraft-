@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "wddevices",
+  "version": "${version}",
+  "name": "WebDisplays Devices",
+  "description": "Rainbow phone, tablet, laptop, PC and TV with a real web browser.",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.montoyo.wd.fabric.DevicesMod"],
+    "client": ["net.montoyo.wd.fabric.client.DevicesClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "mcef": "*"
+  }
+}

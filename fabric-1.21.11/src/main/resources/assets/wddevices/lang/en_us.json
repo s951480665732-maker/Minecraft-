@@ -1,0 +1,17 @@
+{
+  "item.wddevices.rainbow_phone": "Rainbow Phone",
+  "wddevices.device.phone": "Rainbow Phone",
+  "item.wddevices.rainbow_tablet": "Rainbow Tablet",
+  "wddevices.device.tablet": "Rainbow Tablet",
+  "block.wddevices.rainbow_laptop": "Rainbow Laptop",
+  "wddevices.device.laptop": "Rainbow Laptop",
+  "block.wddevices.rainbow_pc": "Rainbow PC",
+  "wddevices.device.pc": "Rainbow PC",
+  "block.wddevices.rainbow_tv": "Rainbow TV",
+  "wddevices.device.tv": "Rainbow TV",
+  "wddevices.device.address": "Address or search",
+  "wddevices.device.loading": "The browser is still loading, try again shortly",
+  "itemGroup.wddevices": "Rainbow Devices",
+  "wddevices.device.missing": "MCEF is not installed",
+  "wddevices.device.notexture": "Cannot show the page: this MCEF version is not supported (see latest.log)"
+}

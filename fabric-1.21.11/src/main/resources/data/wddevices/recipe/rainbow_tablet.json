@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "RYB",
+    " I "
+  ],
+  "key": {
+    "B": "minecraft:blue_dye",
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:red_dye",
+    "Y": "minecraft:yellow_dye"
+  },
+  "result": {
+    "id": "wddevices:rainbow_tablet",
+    "count": 1
+  }
+}

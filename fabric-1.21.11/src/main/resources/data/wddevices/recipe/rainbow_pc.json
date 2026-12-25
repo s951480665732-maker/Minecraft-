@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "RYB",
+    "IDI"
+  ],
+  "key": {
+    "B": "minecraft:blue_dye",
+    "D": "minecraft:redstone",
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:red_dye",
+    "Y": "minecraft:yellow_dye"
+  },
+  "result": {
+    "id": "wddevices:rainbow_pc",
+    "count": 1
+  }
+}
